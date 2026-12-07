@@ -28,14 +28,10 @@ public class ExchangeRatesServlet extends HttpServlet {
 
     @Override
     protected void doGet(HttpServletRequest req, HttpServletResponse resp) throws ServletException, IOException {
-        List<ExchangeRate>allExchangeRates = new ArrayList<>(currencyExchangeService.getExchangeRates());
-        List<String>allExchangeRatesJson = new ArrayList<>();
-            for (ExchangeRate exchangeRate : allExchangeRates){
-                allExchangeRatesJson.add(objectMapper.writeValueAsString(exchangeRate));
-            }
+        List<ExchangeRate>allExchangeRates =currencyExchangeService.getExchangeRates();
             resp.setStatus(HttpServletResponse.SC_OK);
             resp.setContentType("application/json");
-            resp.getWriter().write(allExchangeRatesJson.toString());
+            resp.getWriter().write(objectMapper.writeValueAsString(allExchangeRates));
     }
 
     @Override

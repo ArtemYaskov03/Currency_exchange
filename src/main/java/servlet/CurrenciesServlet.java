@@ -22,15 +22,10 @@ public class CurrenciesServlet extends HttpServlet {
     ObjectMapper objectMapper = new ObjectMapper();
     @Override
     protected void doGet(HttpServletRequest req, HttpServletResponse resp) throws ServletException, IOException {
-    List<Currency>allCurrencies = new ArrayList<>(currencyExchangeService.getCurrencies());
-    List<String>allCurrenciesJson = new ArrayList<>();
-    for (Currency currency:allCurrencies){
-String json = objectMapper.writeValueAsString(currency);
-allCurrenciesJson.add(json);
-    }
+    List<Currency>allCurrencies = currencyExchangeService.getCurrencies();
     resp.setStatus(HttpServletResponse.SC_OK);
     resp.setContentType("application/json");
-    resp.getWriter().write(allCurrenciesJson.toString());
+    resp.getWriter().write(objectMapper.writeValueAsString(allCurrencies));
     }
 
     @Override

@@ -76,14 +76,8 @@ import java.util.List;
                   statement.setString(1, currency.getCode());
                   statement.setString(2, currency.getName());
                   statement.setString(3, currency.getSign());
-                  try {
-                      getCurrencyByCode(currency.getCode());
-                      throw new AlreadyExistException();
-                  } catch (CurrencyNotFoundException e) {
-                      statement.executeUpdate();
-                  }
+                  statement.executeUpdate();
           }catch (SQLException e){
-              e.printStackTrace();
               throw new TableNotFoundException();
           }
 

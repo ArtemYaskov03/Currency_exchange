@@ -2,8 +2,7 @@ package service;
 
 import dao.CurrenciesDao;
 import dao.ExchangeRatesDao;
-import exceptions.ExchangeRateNotFoundException;
-import exceptions.TableNotFoundException;
+import exceptions.*;
 import model.Currency;
 import model.ExchangeRate;
 import java.math.BigDecimal;
@@ -22,19 +21,27 @@ public class CurrencyExchangeService {
     public List<Currency> getCurrencies(){
        return currenciesDao.getCurrencies();
 }
-    public Currency getCurrencyById(int currencyId){
-        return currenciesDao.getCurrencyById(currencyId);
-    }
     public Currency getCurrencyByCode(String currencyCode){
         return currenciesDao.getCurrencyByCode(currencyCode);
     }
     public void putCurrency(Currency currency){
+        try {
+            getCurrencyByCode(currency.getCode());
+            throw new AlreadyExistException();
+        } catch (CurrencyNotFoundException e) {
         currenciesDao.putCurrency(currency);
+        }
     }
     public List<ExchangeRate> getExchangeRates(){
         return exchangeRatesDao.getExchangeRates();
     }
     public ExchangeRate getExchangeRate(String baseCurrencyCode,String targetCurrencyCode){
+        try {
+            getCurrencyByCode(baseCurrencyCode).getId();
+            getCurrencyByCode(targetCurrencyCode).getId();
+        }catch (CurrencyNotFoundException e){
+            throw new CurrencyNotFoundException();
+        }
         return exchangeRatesDao.getExchangeRate(baseCurrencyCode,targetCurrencyCode);
     }
     public BigDecimal getRate(String baseCurrency,String targetCurrency){
@@ -77,9 +84,31 @@ public class CurrencyExchangeService {
         return rate.multiply(amount).setScale(2,RoundingMode.HALF_UP);
     }
     public void putExchangeRate(ExchangeRate exchangeRate){
-        exchangeRatesDao.putExchangeRate(exchangeRate);
+        try {
+            getCurrencyByCode(exchangeRate.getBaseCurrency().getCode());
+            getCurrencyByCode(exchangeRate.getTargetCurrency().getCode());
+        }catch (RuntimeException e){
+            throw new CurrencyNotFoundException();
+        }
+        try {
+            getExchangeRate(exchangeRate.getBaseCurrency().getCode(), exchangeRate.getTargetCurrency().getCode());
+            throw new AlreadyExistException();
+        } catch (ExchangeRateNotFoundException e) {
+            exchangeRatesDao.putExchangeRate(exchangeRate);
+        }
+
     }
     public void AlterExchangeRate(String baseCurrencyCode, String targetCurrencyCode, BigDecimal newRate){
-        exchangeRatesDao.AlterExchangeRate(baseCurrencyCode,targetCurrencyCode,newRate);
+        try {
+            getExchangeRate(baseCurrencyCode, targetCurrencyCode);
+        } catch (RuntimeException e) {
+            throw new ExchangeRateNotFoundException();
+        }
+        if (baseCurrencyCode.length()==3&&targetCurrencyCode.length()==3) {
+            exchangeRatesDao.AlterExchangeRate(baseCurrencyCode,targetCurrencyCode,newRate);
+        } else {
+            throw new IncorrectVariableException();
+        }
+
     }
 }
