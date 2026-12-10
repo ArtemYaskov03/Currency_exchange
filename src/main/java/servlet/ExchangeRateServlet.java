@@ -22,6 +22,9 @@ public class ExchangeRateServlet extends HttpServlet {
 
     @Override
     protected void doGet(HttpServletRequest req, HttpServletResponse resp) throws ServletException, IOException {
+        if (req.getPathInfo()==null||req.getPathInfo().length()<=1){
+            throw new IncorrectVariableException();
+        }
         String path = req.getPathInfo().substring(1);
 
             if (path.length()!=6){

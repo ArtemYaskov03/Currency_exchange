@@ -64,7 +64,7 @@ public class CurrencyExchangeService {
                     }
                     for (ExchangeRate exchangeRate : asasa) {
                         for (ExchangeRate exchangeRate1 : asas) {
-                            if (Objects.equals(exchangeRate.getBaseCurrency().toString(), exchangeRate1.getBaseCurrency().toString())) {
+                            if (Objects.equals(exchangeRate.getBaseCurrency().getCode(), exchangeRate1.getBaseCurrency().getCode())) {
                                 return exchangeRate1.getRate().divide(exchangeRate.getRate(), 6, RoundingMode.HALF_UP);
                             }
                         }
@@ -102,7 +102,7 @@ public class CurrencyExchangeService {
     }
     public void AlterExchangeRate(String baseCurrencyCode, String targetCurrencyCode, BigDecimal newRate){
             getExchangeRate(baseCurrencyCode, targetCurrencyCode);
-        if (!baseCurrencyCode.matches("[A-Z]{3}")||!targetCurrencyCode.matches("[A-Z]{3}")||baseCurrencyCode.equals(targetCurrencyCode)||newRate.compareTo(BigDecimal.ZERO)<0) {
+        if (!baseCurrencyCode.matches("[A-Z]{3}")||!targetCurrencyCode.matches("[A-Z]{3}")||baseCurrencyCode.equals(targetCurrencyCode)||newRate.compareTo(BigDecimal.ZERO)<=0) {
             throw new IncorrectVariableException();
         } else {
             exchangeRatesDao.AlterExchangeRate(baseCurrencyCode,targetCurrencyCode,newRate);
