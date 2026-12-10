@@ -111,7 +111,7 @@ public class CurrencyExchangeService {
         } catch (RuntimeException e) {
             throw new ExchangeRateNotFoundException();
         }
-        if (!baseCurrencyCode.matches("[A-Z]{3}")||!targetCurrencyCode.matches("[A-Z]{3}")||baseCurrencyCode.equals(targetCurrencyCode)||newRate.compareTo(BigDecimal.ZERO)>0) {
+        if (!baseCurrencyCode.matches("[A-Z]{3}")||!targetCurrencyCode.matches("[A-Z]{3}")||baseCurrencyCode.equals(targetCurrencyCode)||newRate.compareTo(BigDecimal.ZERO)<0) {
             throw new IncorrectVariableException();
         } else {
             exchangeRatesDao.AlterExchangeRate(baseCurrencyCode,targetCurrencyCode,newRate);
