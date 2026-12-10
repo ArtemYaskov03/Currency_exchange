@@ -22,11 +22,10 @@ public class CurrencyExchangeService {
        return currenciesDao.getCurrencies();
 }
     public Currency getCurrencyByCode(String currencyCode){
-        if (currencyCode.length()==3){
-            return currenciesDao.getCurrencyByCode(currencyCode);
-        }else {
+        if (!currencyCode.matches("[A-Z]{3}")) {
             throw new IncorrectVariableException();
-        }
+        }return currenciesDao.getCurrencyByCode(currencyCode);
+
     }
     public void putCurrency(Currency currency){
         try {
@@ -40,13 +39,9 @@ public class CurrencyExchangeService {
         return exchangeRatesDao.getExchangeRates();
     }
     public ExchangeRate getExchangeRate(String baseCurrencyCode,String targetCurrencyCode){
-        try {
-            getCurrencyByCode(baseCurrencyCode).getId();
-            getCurrencyByCode(targetCurrencyCode).getId();
-        }catch (CurrencyNotFoundException e){
-            throw new CurrencyNotFoundException();
-        }
-        return exchangeRatesDao.getExchangeRate(baseCurrencyCode,targetCurrencyCode);
+        if (!baseCurrencyCode.matches("[A-Z]{3}")||!targetCurrencyCode.matches("[A-Z]{3}")||baseCurrencyCode.equals(targetCurrencyCode)){
+            throw new IncorrectVariableException();
+        }return exchangeRatesDao.getExchangeRate(baseCurrencyCode,targetCurrencyCode);
     }
     public BigDecimal getRate(String baseCurrency,String targetCurrency){
         try {
@@ -55,8 +50,7 @@ public class CurrencyExchangeService {
         }catch (ExchangeRateNotFoundException e) {
             try {
                 ExchangeRate exchangeRate = getExchangeRate(targetCurrency, baseCurrency);
-                BigDecimal reversRate = new BigDecimal(1).divide(exchangeRate.getRate(), 6, RoundingMode.HALF_UP);
-                return reversRate;
+                return new BigDecimal(1).divide(exchangeRate.getRate(), 6, RoundingMode.HALF_UP);
             } catch (ExchangeRateNotFoundException r) {
                 try {
                     List<ExchangeRate> asasa = new ArrayList<>();//все курсы х/baseCurrency
@@ -71,8 +65,7 @@ public class CurrencyExchangeService {
                     for (ExchangeRate exchangeRate : asasa) {
                         for (ExchangeRate exchangeRate1 : asas) {
                             if (Objects.equals(exchangeRate.getBaseCurrency().toString(), exchangeRate1.getBaseCurrency().toString())) {
-                                BigDecimal crossRate = exchangeRate1.getRate().divide(exchangeRate.getRate(), 6, RoundingMode.HALF_UP);
-                                return crossRate;
+                                return exchangeRate1.getRate().divide(exchangeRate.getRate(), 6, RoundingMode.HALF_UP);
                             }
                         }
                     }
@@ -85,6 +78,9 @@ public class CurrencyExchangeService {
     }
     public BigDecimal getExchange(String baseCurrency,String targetCurrency,BigDecimal amount){
         BigDecimal rate = getRate(baseCurrency,targetCurrency);
+        if (!baseCurrency.matches("[A-Z]{3}")||!targetCurrency.matches("[A-Z]{3}")||baseCurrency.equals(targetCurrency)||amount.compareTo(BigDecimal.ZERO)<0){
+            throw new IncorrectVariableException();
+        }
         return rate.multiply(amount).setScale(2,RoundingMode.HALF_UP);
     }
     public void putExchangeRate(ExchangeRate exchangeRate){
@@ -98,7 +94,13 @@ public class CurrencyExchangeService {
             getExchangeRate(exchangeRate.getBaseCurrency().getCode(), exchangeRate.getTargetCurrency().getCode());
             throw new AlreadyExistException();
         } catch (ExchangeRateNotFoundException e) {
-            exchangeRatesDao.putExchangeRate(exchangeRate);
+            String baseCurrencyCode = exchangeRate.getBaseCurrency().getCode();
+            String targetCurrencyCode = exchangeRate.getTargetCurrency().getCode();
+            BigDecimal rate = exchangeRate.getRate();
+            if (!baseCurrencyCode.matches("[A-Z]{3}")||!targetCurrencyCode.matches("[A-Z]{3}")||baseCurrencyCode.equals(targetCurrencyCode)||rate.compareTo(BigDecimal.ZERO)<=0){
+                throw new IncorrectVariableException();
+            }else { exchangeRatesDao.putExchangeRate(exchangeRate);}
+
         }
 
     }
@@ -108,7 +110,7 @@ public class CurrencyExchangeService {
         } catch (RuntimeException e) {
             throw new ExchangeRateNotFoundException();
         }
-        if (baseCurrencyCode.length()==3&&targetCurrencyCode.length()==3) {
+        if (baseCurrencyCode.length()==3&&targetCurrencyCode.length()==3||newRate.compareTo(BigDecimal.ZERO)<=0) {
             exchangeRatesDao.AlterExchangeRate(baseCurrencyCode,targetCurrencyCode,newRate);
         } else {
             throw new IncorrectVariableException();

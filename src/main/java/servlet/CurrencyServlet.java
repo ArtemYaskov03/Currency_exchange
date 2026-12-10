@@ -21,9 +21,6 @@ public class CurrencyServlet extends HttpServlet {
             throw new IncorrectVariableException();
         }
         String codeCurrency = req.getPathInfo().substring(1);
-        if (!codeCurrency.matches("[A-Z]{3}")){
-            throw new IncorrectVariableException();
-        }
         ObjectMapper objectMapper = new ObjectMapper();
             Currency currency = currencyExchangeService.getCurrencyByCode(codeCurrency);
             resp.setStatus(HttpServletResponse.SC_OK);

@@ -1,20 +1,17 @@
 package servlet;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
-import exceptions.ExchangeRateNotFoundException;
 import exceptions.IncorrectVariableException;
-import exceptions.TableNotFoundException;
 import jakarta.servlet.ServletException;
 import jakarta.servlet.annotation.WebServlet;
 import jakarta.servlet.http.HttpServlet;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
 import model.ExchangeRate;
+import org.jetbrains.annotations.NotNull;
 import service.CurrencyExchangeService;
-
 import java.io.IOException;
 import java.math.BigDecimal;
-import java.nio.charset.StandardCharsets;
 import java.util.Objects;
 import java.util.stream.Collectors;
 
@@ -32,9 +29,6 @@ public class ExchangeRateServlet extends HttpServlet {
             }else {
                 String baseCurrencyCode = path.substring(0,3);
                 String targetCurrencyCode = path.substring(3,6);
-                if (!baseCurrencyCode.matches("[A-Z]{3}")||!targetCurrencyCode.matches("[A-Z]{3}")||baseCurrencyCode.equals(targetCurrencyCode)){
-                    throw new IncorrectVariableException();
-                }
                 ExchangeRate exchangeRate = currencyExchangeService.getExchangeRate(baseCurrencyCode,targetCurrencyCode);
                 resp.setStatus(HttpServletResponse.SC_OK);
                 resp.setContentType("application/json");
@@ -57,26 +51,28 @@ public class ExchangeRateServlet extends HttpServlet {
                 throw new IncorrectVariableException();
             }
             String body = req.getReader().lines().collect(Collectors.joining());
-            if (body.isEmpty() || !body.matches("rate=.+")){
-                throw new IncorrectVariableException();
-            }
-            String rateString = body.substring("rate=".length());
-            if (Objects.equals(rateString,"") || rateString.isBlank()){
-                throw new IncorrectVariableException();
-            }
-            BigDecimal rate;
-            try {
-                rate = new BigDecimal(rateString);
-            }catch (NumberFormatException e){
-                throw new IncorrectVariableException();
-            }
-            if (rate.compareTo(BigDecimal.ZERO)<=0){
-                throw new IncorrectVariableException();
-            }
-            currencyExchangeService.AlterExchangeRate(baseCurrencyCode,targetCurrencyCode,rate);
+                BigDecimal rate = getBigDecimal(body);
+                currencyExchangeService.AlterExchangeRate(baseCurrencyCode,targetCurrencyCode,rate);
             resp.setStatus(HttpServletResponse.SC_OK);
             resp.setContentType("application/json");
             resp.getWriter().write(objectMapper.writeValueAsString(currencyExchangeService.getExchangeRate(baseCurrencyCode,targetCurrencyCode)));
             }
+    }
+
+    private static @NotNull BigDecimal getBigDecimal(String body) {
+        if (body.isEmpty() || !body.matches("rate=.+")){
+            throw new IncorrectVariableException();
+        }
+        String rateString = body.substring("rate=".length());
+        if (Objects.equals(rateString,"") || rateString.isBlank()){
+            throw new IncorrectVariableException();
+        }
+        BigDecimal rate;
+        try {
+            rate = new BigDecimal(rateString);
+        }catch (NumberFormatException e){
+            throw new IncorrectVariableException();
+        }
+        return rate;
     }
 }

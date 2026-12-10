@@ -1,11 +1,7 @@
 package servlet;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
-import com.fasterxml.jackson.databind.exc.MismatchedInputException;
-import exceptions.AlreadyExistException;
-import exceptions.CurrencyNotFoundException;
 import exceptions.IncorrectVariableException;
-import exceptions.TableNotFoundException;
 import jakarta.servlet.ServletException;
 import jakarta.servlet.annotation.WebServlet;
 import jakarta.servlet.http.HttpServlet;
@@ -13,7 +9,6 @@ import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
 import model.ExchangeRate;
 import service.CurrencyExchangeService;
-
 import java.io.IOException;
 import java.math.BigDecimal;
 import java.net.URLDecoder;
@@ -50,18 +45,13 @@ public class ExchangeRatesServlet extends HttpServlet {
         String baseCurrency = parameters.get("baseCurrencyCode");
         String targetCurrency = parameters.get("targetCurrencyCode");
         String rateString = parameters.get("rate");
-        if (!baseCurrency.matches("[A-Z]{3}")||!targetCurrency.matches("[A-Z]{3}")||baseCurrency.equals(targetCurrency)){
-            throw new IncorrectVariableException();
-        }
         BigDecimal rate;
         try {
             rate = new BigDecimal(rateString);
         }catch (NumberFormatException e){
             throw new IncorrectVariableException();
         }
-        if (rate.compareTo(BigDecimal.ZERO)<=0){
-            throw new IncorrectVariableException();
-        }
+
 
       ExchangeRate  newExchangeRate = new ExchangeRate(currencyExchangeService.getCurrencyByCode(baseCurrency),currencyExchangeService.getCurrencyByCode(targetCurrency),rate);
         currencyExchangeService.putExchangeRate(newExchangeRate);

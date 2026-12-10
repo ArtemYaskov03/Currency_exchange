@@ -4,12 +4,11 @@ import exceptions.*;
 import model.Currency;
 import model.ExchangeRate;
 import tools.DatabaseConfig;
-
 import java.math.BigDecimal;
 import java.sql.*;
 import java.util.ArrayList;
 import java.util.List;
-import java.util.Objects;
+
 
 public class ExchangeRatesDao {
     CurrenciesDao currenciesDao = new CurrenciesDao();

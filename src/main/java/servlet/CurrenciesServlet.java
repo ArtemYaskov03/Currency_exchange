@@ -9,7 +9,6 @@ import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
 import model.Currency;
 import service.CurrencyExchangeService;
-
 import java.io.IOException;
 import java.net.URLDecoder;
 import java.nio.charset.StandardCharsets;
@@ -44,12 +43,9 @@ public class CurrenciesServlet extends HttpServlet {
            String code = parameters.get("code");
            String fullName = parameters.get("name");
            String sign = parameters.get("sign");
-        System.out.println(code + fullName + sign);
-           if (!code.matches("[A-Z]{3}")||!fullName.matches("[a-zA-Z ]+")||Objects.equals(sign,"")){
-               throw new IncorrectVariableException();
-           }
            Currency newCurrency = new Currency(code,fullName,sign);
-           currencyExchangeService.putCurrency(newCurrency); resp.setStatus(HttpServletResponse.SC_CREATED);
+           currencyExchangeService.putCurrency(newCurrency);
+           resp.setStatus(HttpServletResponse.SC_CREATED);
            resp.setContentType("application/json");
            resp.getWriter().write(objectMapper.writeValueAsString(newCurrency));
 

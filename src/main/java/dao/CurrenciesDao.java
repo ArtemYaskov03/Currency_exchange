@@ -1,14 +1,9 @@
         package dao;
 
 import java.sql.*;
-
-import exceptions.AlreadyExistException;
-import exceptions.CurrencyNotFoundException;
-import exceptions.IncorrectVariableException;
-import exceptions.TableNotFoundException;
+import exceptions.*;
 import model.Currency;
 import tools.DatabaseConfig;
-
 import java.util.ArrayList;
 import java.util.List;
 
