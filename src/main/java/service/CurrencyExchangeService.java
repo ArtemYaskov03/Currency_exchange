@@ -56,9 +56,9 @@ public class CurrencyExchangeService {
                     List<ExchangeRate> asasa = new ArrayList<>();//все курсы х/baseCurrency
                     List<ExchangeRate> asas = new ArrayList<>();//все курсы х/targetCurrency
                     for (ExchangeRate exchangeRate : exchangeRatesDao.getExchangeRates()) {
-                        if (Objects.equals(exchangeRate.getTargetCurrency().toString(), baseCurrency)) {
+                        if (Objects.equals(exchangeRate.getTargetCurrency().getCode(), baseCurrency)) {
                             asasa.add(exchangeRate);
-                        } else if (Objects.equals(exchangeRate.getTargetCurrency().toString(), targetCurrency)) {
+                        } else if (Objects.equals(exchangeRate.getTargetCurrency().getCode(), targetCurrency)) {
                             asas.add(exchangeRate);
                         }
                     }
@@ -85,32 +85,23 @@ public class CurrencyExchangeService {
     }
 
     public void putExchangeRate(ExchangeRate exchangeRate){
-        try {
-            getCurrencyByCode(exchangeRate.getBaseCurrency().getCode());
-            getCurrencyByCode(exchangeRate.getTargetCurrency().getCode());
-        }catch (RuntimeException e){
-            throw new CurrencyNotFoundException();
+        String baseCurrencyCode = exchangeRate.getBaseCurrency().getCode();
+        String targetCurrencyCode = exchangeRate.getTargetCurrency().getCode();
+        BigDecimal rate = exchangeRate.getRate();
+        if (!baseCurrencyCode.matches("[A-Z]{3}")||!targetCurrencyCode.matches("[A-Z]{3}")||baseCurrencyCode.equals(targetCurrencyCode)||rate.compareTo(BigDecimal.ZERO)<=0){
+            throw new IncorrectVariableException();
         }
         try {
             getExchangeRate(exchangeRate.getBaseCurrency().getCode(), exchangeRate.getTargetCurrency().getCode());
             throw new AlreadyExistException();
         } catch (ExchangeRateNotFoundException e) {
-            String baseCurrencyCode = exchangeRate.getBaseCurrency().getCode();
-            String targetCurrencyCode = exchangeRate.getTargetCurrency().getCode();
-            BigDecimal rate = exchangeRate.getRate();
-            if (!baseCurrencyCode.matches("[A-Z]{3}")||!targetCurrencyCode.matches("[A-Z]{3}")||baseCurrencyCode.equals(targetCurrencyCode)||rate.compareTo(BigDecimal.ZERO)<0){
-                throw new IncorrectVariableException();
-            }else { exchangeRatesDao.putExchangeRate(exchangeRate);}
+           exchangeRatesDao.putExchangeRate(exchangeRate);
 
         }
 
     }
     public void AlterExchangeRate(String baseCurrencyCode, String targetCurrencyCode, BigDecimal newRate){
-        try {
             getExchangeRate(baseCurrencyCode, targetCurrencyCode);
-        } catch (RuntimeException e) {
-            throw new ExchangeRateNotFoundException();
-        }
         if (!baseCurrencyCode.matches("[A-Z]{3}")||!targetCurrencyCode.matches("[A-Z]{3}")||baseCurrencyCode.equals(targetCurrencyCode)||newRate.compareTo(BigDecimal.ZERO)<0) {
             throw new IncorrectVariableException();
         } else {
