@@ -32,11 +32,7 @@ import java.util.List;
         String sql = "SELECT * FROM Currencies WHERE Id = ?";
             try (Connection connection = DatabaseConfig.getConnection();
         PreparedStatement statement = connection.prepareStatement(sql)){
-            if (currencyId!=0){
                 statement.setInt(1,currencyId);
-            }else {
-                throw new IncorrectVariableException();
-            }
             try (ResultSet resultSet = statement.executeQuery()){
                 if (resultSet.next()){
                     return currencyMapper(resultSet);
@@ -53,11 +49,7 @@ import java.util.List;
 
            try (Connection connection = DatabaseConfig.getConnection();
                 PreparedStatement statement = connection.prepareStatement(sql)){
-               if (currencyCode.length()==3){
                    statement.setString(1,currencyCode);
-               }else {
-                   throw new IncorrectVariableException();
-               }
                try (ResultSet resultSet = statement.executeQuery()){
                    if (resultSet.next()) {
                        return currencyMapper(resultSet);

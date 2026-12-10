@@ -22,7 +22,11 @@ public class CurrencyExchangeService {
        return currenciesDao.getCurrencies();
 }
     public Currency getCurrencyByCode(String currencyCode){
-        return currenciesDao.getCurrencyByCode(currencyCode);
+        if (currencyCode.length()==3){
+            return currenciesDao.getCurrencyByCode(currencyCode);
+        }else {
+            throw new IncorrectVariableException();
+        }
     }
     public void putCurrency(Currency currency){
         try {
