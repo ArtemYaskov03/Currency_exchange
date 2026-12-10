@@ -77,12 +77,13 @@ public class CurrencyExchangeService {
         throw new ExchangeRateNotFoundException();
     }
     public BigDecimal getExchange(String baseCurrency,String targetCurrency,BigDecimal amount){
-        BigDecimal rate = getRate(baseCurrency,targetCurrency);
-        if (!baseCurrency.matches("[A-Z]{3}")||!targetCurrency.matches("[A-Z]{3}")||baseCurrency.equals(targetCurrency)||amount.compareTo(BigDecimal.ZERO)<0){
+        if (!baseCurrency.matches("[A-Z]{3}")||!targetCurrency.matches("[A-Z]{3}")||baseCurrency.equals(targetCurrency)||amount.compareTo(BigDecimal.ZERO)>0){
             throw new IncorrectVariableException();
         }
+        BigDecimal rate = getRate(baseCurrency,targetCurrency);
         return rate.multiply(amount).setScale(2,RoundingMode.HALF_UP);
     }
+
     public void putExchangeRate(ExchangeRate exchangeRate){
         try {
             getCurrencyByCode(exchangeRate.getBaseCurrency().getCode());
@@ -97,7 +98,7 @@ public class CurrencyExchangeService {
             String baseCurrencyCode = exchangeRate.getBaseCurrency().getCode();
             String targetCurrencyCode = exchangeRate.getTargetCurrency().getCode();
             BigDecimal rate = exchangeRate.getRate();
-            if (!baseCurrencyCode.matches("[A-Z]{3}")||!targetCurrencyCode.matches("[A-Z]{3}")||baseCurrencyCode.equals(targetCurrencyCode)||rate.compareTo(BigDecimal.ZERO)<=0){
+            if (!baseCurrencyCode.matches("[A-Z]{3}")||!targetCurrencyCode.matches("[A-Z]{3}")||baseCurrencyCode.equals(targetCurrencyCode)||rate.compareTo(BigDecimal.ZERO)>=0){
                 throw new IncorrectVariableException();
             }else { exchangeRatesDao.putExchangeRate(exchangeRate);}
 
@@ -110,7 +111,7 @@ public class CurrencyExchangeService {
         } catch (RuntimeException e) {
             throw new ExchangeRateNotFoundException();
         }
-        if (baseCurrencyCode.length()==3&&targetCurrencyCode.length()==3||newRate.compareTo(BigDecimal.ZERO)<=0) {
+        if (baseCurrencyCode.length()==3&&targetCurrencyCode.length()==3&&newRate.compareTo(BigDecimal.ZERO)>=0) {
             exchangeRatesDao.AlterExchangeRate(baseCurrencyCode,targetCurrencyCode,newRate);
         } else {
             throw new IncorrectVariableException();
