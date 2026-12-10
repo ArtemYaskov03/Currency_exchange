@@ -47,9 +47,6 @@ public class ExchangeRateServlet extends HttpServlet {
             }else {
             String baseCurrencyCode = path.substring(0,3);
             String targetCurrencyCode = path.substring(3,6);
-            if (!baseCurrencyCode.matches("[A-Z]{3}")||!targetCurrencyCode.matches("[A-Z]{3}")||baseCurrencyCode.equals(targetCurrencyCode)){
-                throw new IncorrectVariableException();
-            }
             String body = req.getReader().lines().collect(Collectors.joining());
                 BigDecimal rate = getBigDecimal(body);
                 currencyExchangeService.AlterExchangeRate(baseCurrencyCode,targetCurrencyCode,rate);
