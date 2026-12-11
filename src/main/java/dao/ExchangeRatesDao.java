@@ -23,7 +23,7 @@ public class ExchangeRatesDao {
             }
             return exchangeRates;
         }catch (SQLException e){
-            throw new TableNotFoundException();
+            throw new MySqlException();
         }
     }
 
@@ -43,7 +43,7 @@ public class ExchangeRatesDao {
                     }
             }
         }catch (SQLException e){
-         throw new TableNotFoundException();
+         throw new MySqlException();
         }
     }
 
@@ -56,7 +56,7 @@ public class ExchangeRatesDao {
             statement.setBigDecimal(3, exchangeRate.getRate());
             statement.executeUpdate();
         }catch (SQLException e){
-           throw new TableNotFoundException();
+           throw new MySqlException();
 
         }
     }
@@ -70,7 +70,7 @@ public class ExchangeRatesDao {
                     statement.setInt(3, currenciesDao.getCurrencyByCode(targetCurrencyCode).getId());
                     statement.executeUpdate();
         }catch (SQLException e){
-            throw new TableNotFoundException();
+            throw new MySqlException();
         }
     }
 

@@ -19,7 +19,7 @@ public class ExceptionHandlingFilter implements Filter {
         } catch (IncorrectVariableException e) {
             e.printStackTrace();
             exceptionOutput(httpResponse,400,"Incorrect variable");
-        }catch (TableNotFoundException e){
+        }catch (MySqlException e){
             e.printStackTrace();
             exceptionOutput(httpResponse,500,"SQL exception");
         }catch (CurrencyNotFoundException e){
@@ -30,7 +30,7 @@ public class ExceptionHandlingFilter implements Filter {
             exceptionOutput(httpResponse,404,"Exchange rate not found");
         }catch (AlreadyExistException e){
             e.printStackTrace();
-            exceptionOutput(httpResponse,409,"assakd");
+            exceptionOutput(httpResponse,409,"Already exists");
         }
     }
 

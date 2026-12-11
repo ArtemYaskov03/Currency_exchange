@@ -19,7 +19,7 @@ import java.util.List;
             }
             return allCurrencies;
         }catch (SQLException e){
-           throw new TableNotFoundException();
+           throw new MySqlException();
         }
     }
 
@@ -35,7 +35,7 @@ import java.util.List;
             }
 
         }catch (SQLException e ){
-           throw new TableNotFoundException();
+           throw new MySqlException();
         }
     }
 
@@ -52,7 +52,7 @@ import java.util.List;
                }
 
            }catch (SQLException e){
-              throw new TableNotFoundException();
+              throw new MySqlException();
            }
     }
 
@@ -65,7 +65,7 @@ import java.util.List;
                   statement.setString(3, currency.getSign());
                   statement.executeUpdate();
           }catch (SQLException e){
-              throw new TableNotFoundException();
+              throw new MySqlException();
           }
 
     }

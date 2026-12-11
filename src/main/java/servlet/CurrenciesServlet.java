@@ -9,6 +9,8 @@ import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
 import model.Currency;
 import service.CurrencyExchangeService;
+import tools.FormParser;
+
 import java.io.IOException;
 import java.net.URLDecoder;
 import java.nio.charset.StandardCharsets;
@@ -29,14 +31,7 @@ public class CurrenciesServlet extends HttpServlet {
 
     @Override
     protected void doPost(HttpServletRequest req, HttpServletResponse resp) throws ServletException, IOException {
-        String body = req.getReader().lines().collect(Collectors.joining());
-        Map<String,String> parameters = new HashMap<>();
-        for (String parameter : body.split("&")){
-            String[]keyValue = parameter.split("=");
-            String key = URLDecoder.decode(keyValue[0],StandardCharsets.UTF_8);
-            String value = keyValue.length>1 ? URLDecoder.decode(keyValue[1],StandardCharsets.UTF_8) : "";
-            parameters.put(key,value);
-        }
+        Map <String,String> parameters = FormParser.parse(req);
        if (parameters.get("code")==null||parameters.get("name")==null||parameters.get("sign")==null){
            throw new IncorrectVariableException();
        }

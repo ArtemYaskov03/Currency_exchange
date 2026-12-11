@@ -101,10 +101,11 @@ public class CurrencyExchangeService {
 
     }
     public void AlterExchangeRate(String baseCurrencyCode, String targetCurrencyCode, BigDecimal newRate){
-            getExchangeRate(baseCurrencyCode, targetCurrencyCode);
+
         if (!baseCurrencyCode.matches("[A-Z]{3}")||!targetCurrencyCode.matches("[A-Z]{3}")||baseCurrencyCode.equals(targetCurrencyCode)||newRate.compareTo(BigDecimal.ZERO)<=0) {
             throw new IncorrectVariableException();
         } else {
+            getExchangeRate(baseCurrencyCode, targetCurrencyCode);
             exchangeRatesDao.AlterExchangeRate(baseCurrencyCode,targetCurrencyCode,newRate);
         }
 
