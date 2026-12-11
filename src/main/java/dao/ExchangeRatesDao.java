@@ -75,7 +75,7 @@ public class ExchangeRatesDao {
     }
 
     private ExchangeRate exchangeRateMapper(ResultSet resultSet) throws SQLException {
-        int exchangeRateId = resultSet.getInt("Id");
+        int exchangeRateId = 0;
         int baseCurrencyId = resultSet.getInt("BaseCurrencyId");
         int targetCurrencyId = resultSet.getInt("TargetCurrencyId");
         Currency baseCurrency = currenciesDao.getCurrencyById(baseCurrencyId);

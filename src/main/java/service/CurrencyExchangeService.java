@@ -84,19 +84,16 @@ public class CurrencyExchangeService {
         return rate.multiply(amount).setScale(2,RoundingMode.HALF_UP);
     }
 
-    public void putExchangeRate(ExchangeRate exchangeRate){
-        String baseCurrencyCode = exchangeRate.getBaseCurrency().getCode();
-        String targetCurrencyCode = exchangeRate.getTargetCurrency().getCode();
-        BigDecimal rate = exchangeRate.getRate();
+    public void putExchangeRate(String baseCurrencyCode,String targetCurrencyCode,BigDecimal rate){
         if (!baseCurrencyCode.matches("[A-Z]{3}")||!targetCurrencyCode.matches("[A-Z]{3}")||baseCurrencyCode.equals(targetCurrencyCode)||rate.compareTo(BigDecimal.ZERO)<=0){
             throw new IncorrectVariableException();
         }
         try {
-            getExchangeRate(exchangeRate.getBaseCurrency().getCode(), exchangeRate.getTargetCurrency().getCode());
+            getExchangeRate(baseCurrencyCode,targetCurrencyCode);
             throw new AlreadyExistException();
         } catch (ExchangeRateNotFoundException e) {
+           ExchangeRate exchangeRate = new ExchangeRate(getCurrencyByCode(baseCurrencyCode),getCurrencyByCode(targetCurrencyCode),rate);
            exchangeRatesDao.putExchangeRate(exchangeRate);
-
         }
 
     }

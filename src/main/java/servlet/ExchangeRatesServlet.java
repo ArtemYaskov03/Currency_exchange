@@ -30,7 +30,7 @@ public class ExchangeRatesServlet extends HttpServlet {
 
     @Override
     protected void doPost(HttpServletRequest req, HttpServletResponse resp) throws ServletException, IOException {
-        Map<String,String>parameters = FormParser.parse(req);
+        Map<String,String>parameters =new HashMap<>(FormParser.parse(req));
         if (parameters.get("baseCurrencyCode")==null||parameters.get("targetCurrencyCode")==null||parameters.get("rate")==null||parameters.get("baseCurrencyCode").isBlank()||parameters.get("targetCurrencyCode").isBlank()||parameters.get("rate").isBlank()){
             throw new IncorrectVariableException();
         }
@@ -43,13 +43,10 @@ public class ExchangeRatesServlet extends HttpServlet {
         }catch (NumberFormatException e){
             throw new IncorrectVariableException();
         }
-
-
-      ExchangeRate  newExchangeRate = new ExchangeRate(currencyExchangeService.getCurrencyByCode(baseCurrency),currencyExchangeService.getCurrencyByCode(targetCurrency),rate);
-        currencyExchangeService.putExchangeRate(newExchangeRate);
+        currencyExchangeService.putExchangeRate(baseCurrency,targetCurrency,rate);
             resp.setStatus(HttpServletResponse.SC_CREATED);
             resp.setContentType("application/json");
-            resp.getWriter().write(objectMapper.writeValueAsString(newExchangeRate));
+            resp.getWriter().write(objectMapper.writeValueAsString(currencyExchangeService.getExchangeRate(baseCurrency,targetCurrency)));
     }
 
 }

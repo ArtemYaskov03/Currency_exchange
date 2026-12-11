@@ -28,7 +28,7 @@ public class CurrenciesServlet extends HttpServlet {
 
     @Override
     protected void doPost(HttpServletRequest req, HttpServletResponse resp) throws ServletException, IOException {
-        Map <String,String> parameters = FormParser.parse(req);
+        Map <String,String> parameters = new HashMap<>(FormParser.parse(req)) ;
        if (parameters.get("code")==null||parameters.get("name")==null||parameters.get("sign")==null||parameters.get("code").isBlank()||parameters.get("name").isBlank()||parameters.get("sign").isBlank()){
            throw new IncorrectVariableException();
        }
