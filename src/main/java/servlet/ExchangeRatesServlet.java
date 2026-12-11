@@ -10,13 +10,10 @@ import jakarta.servlet.http.HttpServletResponse;
 import model.ExchangeRate;
 import service.CurrencyExchangeService;
 import tools.FormParser;
-
 import java.io.IOException;
 import java.math.BigDecimal;
-import java.net.URLDecoder;
-import java.nio.charset.StandardCharsets;
 import java.util.*;
-import java.util.stream.Collectors;
+
 
 @WebServlet("/exchangeRates")
 public class ExchangeRatesServlet extends HttpServlet {
@@ -34,7 +31,7 @@ public class ExchangeRatesServlet extends HttpServlet {
     @Override
     protected void doPost(HttpServletRequest req, HttpServletResponse resp) throws ServletException, IOException {
         Map<String,String>parameters = FormParser.parse(req);
-        if (parameters.get("baseCurrencyCode")==null||parameters.get("targetCurrencyCode")==null||parameters.get("rate")==null){
+        if (parameters.get("baseCurrencyCode")==null||parameters.get("targetCurrencyCode")==null||parameters.get("rate")==null||parameters.get("baseCurrencyCode").isBlank()||parameters.get("targetCurrencyCode").isBlank()||parameters.get("rate").isBlank()){
             throw new IncorrectVariableException();
         }
         String baseCurrency = parameters.get("baseCurrencyCode");
