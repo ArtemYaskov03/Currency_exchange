@@ -30,8 +30,9 @@ if (req.getParameter("from")==null||req.getParameter("to")==null||req.getParamet
         }catch (NumberFormatException e){
             throw new IncorrectVariableException();
         }
-        BigDecimal rate = currencyExchangeService.getRate(baseCurrency,targetCurrency);
+
         BigDecimal convertedAmount = currencyExchangeService.getExchange(baseCurrency,targetCurrency,amount);
+        BigDecimal rate = currencyExchangeService.getRate(baseCurrency,targetCurrency);
         ExchangeModel exchangeModel = new ExchangeModel(currencyExchangeService.getCurrencyByCode(baseCurrency),currencyExchangeService.getCurrencyByCode(targetCurrency),rate,amount,convertedAmount);
         resp.setStatus(HttpServletResponse.SC_OK);
         resp.setContentType("application/json");

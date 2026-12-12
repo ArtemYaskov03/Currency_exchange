@@ -53,18 +53,18 @@ public class CurrencyExchangeService {
                 return new BigDecimal(1).divide(exchangeRate.getRate(), 6, RoundingMode.HALF_UP);
             } catch (ExchangeRateNotFoundException r) {
                 try {
-                    List<ExchangeRate> asasa = new ArrayList<>();//все курсы х/baseCurrency
-                    List<ExchangeRate> asas = new ArrayList<>();//все курсы х/targetCurrency
+                    List<ExchangeRate> allCurseBaseCurrency = new ArrayList<>();//все курсы х/baseCurrency
+                    List<ExchangeRate> allCurseTargetCurrency = new ArrayList<>();//все курсы х/targetCurrency
                     for (ExchangeRate exchangeRate : exchangeRatesDao.getExchangeRates()) {
-                        if (Objects.equals(exchangeRate.getTargetCurrency().getCode(), baseCurrency)) {
-                            asasa.add(exchangeRate);
-                        } else if (Objects.equals(exchangeRate.getTargetCurrency().getCode(), targetCurrency)) {
-                            asas.add(exchangeRate);
+                        if (Objects.equals(exchangeRate.getTargetCurrency().toString(), baseCurrency)) {
+                            allCurseBaseCurrency.add(exchangeRate);
+                        } else if (Objects.equals(exchangeRate.getTargetCurrency().toString(), targetCurrency)) {
+                            allCurseTargetCurrency.add(exchangeRate);
                         }
                     }
-                    for (ExchangeRate exchangeRate : asasa) {
-                        for (ExchangeRate exchangeRate1 : asas) {
-                            if (Objects.equals(exchangeRate.getBaseCurrency().getCode(), exchangeRate1.getBaseCurrency().getCode())) {
+                    for (ExchangeRate exchangeRate : allCurseBaseCurrency) {
+                        for (ExchangeRate exchangeRate1 : allCurseTargetCurrency) {
+                            if (Objects.equals(exchangeRate.getBaseCurrency().toString(), exchangeRate1.getBaseCurrency().toString())) {
                                 return exchangeRate1.getRate().divide(exchangeRate.getRate(), 6, RoundingMode.HALF_UP);
                             }
                         }
