@@ -1,4 +1,4 @@
 package exceptions;
 
-public class AlreadyExistException extends RuntimeException{
+public class AlreadyExistException extends RuntimeException {
 }

@@ -1,72 +1,79 @@
-        package dao;
+package dao;
 
-import java.sql.*;
-import exceptions.*;
+import exceptions.CurrencyNotFoundException;
+import exceptions.MySqlException;
 import model.Currency;
 import tools.DatabaseConfig;
+import java.sql.Connection;
+import java.sql.PreparedStatement;
+import java.sql.ResultSet;
+import java.sql.SQLException;
 import java.util.ArrayList;
 import java.util.List;
 
-        public class CurrenciesDao {
-    public List<Currency>getCurrencies(){
+public class CurrenciesDao {
+    public List<Currency> getCurrencies() {
         String sql = "SELECT Id,Code,FullName,Sign FROM Currencies";
-        List<Currency>allCurrencies = new ArrayList<>();
+        List<Currency> allCurrencies = new ArrayList<>();
         try (Connection connection = DatabaseConfig.getConnection();
              PreparedStatement statement = connection.prepareStatement(sql);
-             ResultSet resultSet = statement.executeQuery()){
-            while (resultSet.next()){
+             ResultSet resultSet = statement.executeQuery()) {
+            while (resultSet.next()) {
                 allCurrencies.add(currencyMapper(resultSet));
             }
             return allCurrencies;
-        }catch (SQLException e){
-           throw new MySqlException();
+        } catch (SQLException e) {
+            throw new MySqlException();
         }
     }
 
-    public Currency getCurrencyById(int currencyId){
+    public Currency getCurrencyById(int currencyId) {
         String sql = "SELECT * FROM Currencies WHERE Id = ?";
-            try (Connection connection = DatabaseConfig.getConnection();
-        PreparedStatement statement = connection.prepareStatement(sql)){
-                statement.setInt(1,currencyId);
-            try (ResultSet resultSet = statement.executeQuery()){
-                if (resultSet.next()){
+        try (Connection connection = DatabaseConfig.getConnection();
+             PreparedStatement statement = connection.prepareStatement(sql)) {
+            statement.setInt(1, currencyId);
+            try (ResultSet resultSet = statement.executeQuery()) {
+                if (resultSet.next()) {
                     return currencyMapper(resultSet);
-                }throw new CurrencyNotFoundException();
+                }
+                throw new CurrencyNotFoundException();
             }
 
-        }catch (SQLException e ){
-           throw new MySqlException();
+        } catch (SQLException e) {
+            throw new MySqlException();
         }
     }
 
-    public Currency getCurrencyByCode(String currencyCode){
+    public Currency getCurrencyByCode(String currencyCode) {
         String sql = "SELECT * FROM Currencies WHERE Code = ?";
 
-           try (Connection connection = DatabaseConfig.getConnection();
-                PreparedStatement statement = connection.prepareStatement(sql)){
-                   statement.setString(1,currencyCode);
-               try (ResultSet resultSet = statement.executeQuery()){
-                   if (resultSet.next()) {
-                       return currencyMapper(resultSet);
-                   }else {throw new CurrencyNotFoundException();}
-               }
+        try (Connection connection = DatabaseConfig.getConnection();
+             PreparedStatement statement = connection.prepareStatement(sql)) {
+            statement.setString(1, currencyCode);
+            try (ResultSet resultSet = statement.executeQuery()) {
+                if (resultSet.next()) {
+                    return currencyMapper(resultSet);
+                } else {
+                    throw new CurrencyNotFoundException();
+                }
+            }
 
-           }catch (SQLException e){
-              throw new MySqlException();
-           }
+        } catch (SQLException e) {
+            throw new MySqlException();
+        }
     }
 
-    public void putCurrency(Currency currency){
+    public void putCurrency(Currency currency) {
         String sql = "INSERT INTO Currencies(Code,FullName,Sign) VALUES (?,?,?)";
-          try (Connection connection = DatabaseConfig.getConnection();
-               PreparedStatement statement = connection.prepareStatement(sql)){
-                  statement.setString(1, currency.getCode());
-                  statement.setString(2, currency.getName());
-                  statement.setString(3, currency.getSign());
-                  statement.executeUpdate();
-          }catch (SQLException e){
-              throw new MySqlException();
-          }
+        try (Connection connection = DatabaseConfig.getConnection();
+             PreparedStatement statement = connection.prepareStatement(sql)) {
+            statement.setString(1, currency.getCode());
+            statement.setString(2, currency.getName());
+            statement.setString(3, currency.getSign());
+            statement.executeUpdate();
+        } catch (SQLException e) {
+            throw new MySqlException();
+        }
 
     }
 

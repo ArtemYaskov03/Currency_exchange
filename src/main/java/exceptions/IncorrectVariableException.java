@@ -1,4 +1,4 @@
 package exceptions;
 
-public class IncorrectVariableException extends  RuntimeException{
+public class IncorrectVariableException extends RuntimeException {
 }

@@ -4,37 +4,31 @@ import com.fasterxml.jackson.databind.ObjectMapper;
 import exceptions.*;
 import jakarta.servlet.*;
 import jakarta.servlet.annotation.WebFilter;
-import jakarta.servlet.http.HttpServlet;
 import jakarta.servlet.http.HttpServletResponse;
 import model.ExceptionResponse;
 import java.io.IOException;
 
 
-@WebFilter(urlPatterns = {"/currency/*","/currencies","/exchangeRate/*","/exchangeRates","/exchange/*"})
+@WebFilter(urlPatterns = {"/currency/*", "/currencies", "/exchangeRate/*", "/exchangeRates", "/exchange/*"})
 public class ExceptionHandlingFilter implements Filter {
-    public void doFilter(ServletRequest request, ServletResponse response,FilterChain chain) throws IOException, ServletException {
+    public void doFilter(ServletRequest request, ServletResponse response, FilterChain chain) throws IOException, ServletException {
         HttpServletResponse httpResponse = (HttpServletResponse) response;
         try {
-            chain.doFilter(request,response);
+            chain.doFilter(request, response);
         } catch (IncorrectVariableException e) {
-            e.printStackTrace();
-            exceptionOutput(httpResponse,400,"Incorrect variable");
-        }catch (MySqlException e){
-            e.printStackTrace();
-            exceptionOutput(httpResponse,500,"SQL exception");
-        }catch (CurrencyNotFoundException e){
-            e.printStackTrace();
-            exceptionOutput(httpResponse,404,"Currency not found");
-        }catch (ExchangeRateNotFoundException e){
-            e.printStackTrace();
-            exceptionOutput(httpResponse,404,"Exchange rate not found");
-        }catch (AlreadyExistException e){
-            e.printStackTrace();
-            exceptionOutput(httpResponse,409,"Already exists");
+            exceptionOutput(httpResponse, 400, "Incorrect variable");
+        } catch (MySqlException e) {
+            exceptionOutput(httpResponse, 500, "SQL exception");
+        } catch (CurrencyNotFoundException e) {
+            exceptionOutput(httpResponse, 404, "Currency not found");
+        } catch (ExchangeRateNotFoundException e) {
+            exceptionOutput(httpResponse, 404, "Exchange rate not found");
+        } catch (AlreadyExistException e) {
+            exceptionOutput(httpResponse, 409, "Already exists");
         }
     }
 
-    private void exceptionOutput(HttpServletResponse response,int status,String message) throws IOException {
+    private void exceptionOutput(HttpServletResponse response, int status, String message) throws IOException {
         ObjectMapper objectMapper = new ObjectMapper();
         response.setStatus(status);
         response.setContentType("application/json");

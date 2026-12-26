@@ -8,24 +8,29 @@ import jakarta.servlet.http.HttpServlet;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
 import model.Currency;
-import service.CurrencyExchangeService;
+import service.CurrencyService;
 
 import java.io.IOException;
 
 @WebServlet("/currency/*")
 public class CurrencyServlet extends HttpServlet {
-    CurrencyExchangeService currencyExchangeService = new CurrencyExchangeService();
+    private CurrencyService currencyService;
+
+    public void init() {
+        this.currencyService = (CurrencyService) getServletContext().getAttribute("currencyService");
+    }
+
     @Override
     protected void doGet(HttpServletRequest req, HttpServletResponse resp) throws ServletException, IOException {
-        if (req.getPathInfo()==null||req.getPathInfo().length()<=1){
+        if (req.getPathInfo() == null || req.getPathInfo().length() <= 1) {
             throw new IncorrectVariableException();
         }
         String codeCurrency = req.getPathInfo().substring(1);
         ObjectMapper objectMapper = new ObjectMapper();
-            Currency currency = currencyExchangeService.getCurrencyByCode(codeCurrency);
-            resp.setStatus(HttpServletResponse.SC_OK);
-            resp.setContentType("application/json");
-            resp.getWriter().write(objectMapper.writeValueAsString(currency));
+        Currency currency = currencyService.getCurrencyByCode(codeCurrency);
+        resp.setStatus(HttpServletResponse.SC_OK);
+        resp.setContentType("application/json");
+        resp.getWriter().write(objectMapper.writeValueAsString(currency));
 
     }
 }

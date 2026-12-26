@@ -1,4 +1,4 @@
 package exceptions;
 
-public class CurrencyNotFoundException extends RuntimeException{
+public class CurrencyNotFoundException extends RuntimeException {
 }

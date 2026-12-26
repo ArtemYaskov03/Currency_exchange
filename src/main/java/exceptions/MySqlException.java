@@ -1,5 +1,5 @@
 package exceptions;
 
-public class MySqlException extends RuntimeException{
+public class MySqlException extends RuntimeException {
 }
 
