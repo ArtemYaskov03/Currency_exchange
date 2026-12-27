@@ -1,7 +1,8 @@
 package servlet;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
-import exceptions.IncorrectVariableException;
+import dto.ExchangeRateResponseDto;
+import exceptions.ValidationException;
 import jakarta.servlet.ServletException;
 import jakarta.servlet.annotation.WebServlet;
 import jakarta.servlet.http.HttpServlet;
@@ -9,7 +10,7 @@ import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
 import model.ExchangeRate;
 import service.ExchangeRateService;
-import tools.FormParser;
+import util.FormParser;
 
 import java.io.IOException;
 import java.math.BigDecimal;
@@ -29,7 +30,7 @@ public class ExchangeRatesServlet extends HttpServlet {
 
     @Override
     protected void doGet(HttpServletRequest req, HttpServletResponse resp) throws ServletException, IOException {
-        List<ExchangeRate> allExchangeRates = exchangeRateService.getExchangeRates();
+        List<ExchangeRateResponseDto> allExchangeRates = exchangeRateService.getExchangeRates();
         resp.setStatus(HttpServletResponse.SC_OK);
         resp.setContentType("application/json");
         resp.getWriter().write(objectMapper.writeValueAsString(allExchangeRates));
@@ -39,7 +40,7 @@ public class ExchangeRatesServlet extends HttpServlet {
     protected void doPost(HttpServletRequest req, HttpServletResponse resp) throws ServletException, IOException {
         Map<String, String> parameters = new HashMap<>(FormParser.parse(req));
         if (parameters.get("baseCurrencyCode") == null || parameters.get("targetCurrencyCode") == null || parameters.get("rate") == null || parameters.get("baseCurrencyCode").isBlank() || parameters.get("targetCurrencyCode").isBlank() || parameters.get("rate").isBlank()) {
-            throw new IncorrectVariableException();
+            throw new ValidationException();
         }
         String baseCurrency = parameters.get("baseCurrencyCode");
         String targetCurrency = parameters.get("targetCurrencyCode");
@@ -48,7 +49,7 @@ public class ExchangeRatesServlet extends HttpServlet {
         try {
             rate = new BigDecimal(rateString);
         } catch (NumberFormatException e) {
-            throw new IncorrectVariableException();
+            throw new ValidationException();
         }
         exchangeRateService.putExchangeRate(baseCurrency, targetCurrency, rate);
         resp.setStatus(HttpServletResponse.SC_CREATED);

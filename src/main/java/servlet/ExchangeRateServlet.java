@@ -1,7 +1,8 @@
 package servlet;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
-import exceptions.IncorrectVariableException;
+import dto.ExchangeRateResponseDto;
+import exceptions.ValidationException;
 import jakarta.servlet.ServletException;
 import jakarta.servlet.annotation.WebServlet;
 import jakarta.servlet.http.HttpServlet;
@@ -23,17 +24,17 @@ public class ExchangeRateServlet extends HttpServlet {
 
     private static @NotNull BigDecimal getBigDecimal(String body) {
         if (body.isEmpty() || !body.matches("rate=.+")) {
-            throw new IncorrectVariableException();
+            throw new ValidationException();
         }
         String rateString = body.substring("rate=".length());
         if (Objects.equals(rateString, "") || rateString.isBlank()) {
-            throw new IncorrectVariableException();
+            throw new ValidationException();
         }
         BigDecimal rate;
         try {
             rate = new BigDecimal(rateString);
         } catch (NumberFormatException e) {
-            throw new IncorrectVariableException();
+            throw new ValidationException();
         }
         return rate;
     }
@@ -45,16 +46,16 @@ public class ExchangeRateServlet extends HttpServlet {
     @Override
     protected void doGet(HttpServletRequest req, HttpServletResponse resp) throws ServletException, IOException {
         if (req.getPathInfo() == null || req.getPathInfo().length() <= 1) {
-            throw new IncorrectVariableException();
+            throw new ValidationException();
         }
         String path = req.getPathInfo().substring(1);
 
         if (path.length() != 6) {
-            throw new IncorrectVariableException();
+            throw new ValidationException();
         } else {
             String baseCurrencyCode = path.substring(0, 3);
             String targetCurrencyCode = path.substring(3, 6);
-            ExchangeRate exchangeRate = exchangeRateService.getExchangeRate(baseCurrencyCode, targetCurrencyCode);
+            ExchangeRateResponseDto exchangeRate = exchangeRateService.getExchangeRate(baseCurrencyCode, targetCurrencyCode);
             resp.setStatus(HttpServletResponse.SC_OK);
             resp.setContentType("application/json");
             resp.getWriter().write(objectMapper.writeValueAsString(exchangeRate));
@@ -64,11 +65,11 @@ public class ExchangeRateServlet extends HttpServlet {
     @Override
     protected void doPatch(HttpServletRequest req, HttpServletResponse resp) throws ServletException, IOException {
         if (req.getPathInfo() == null || req.getPathInfo().length() <= 1) {
-            throw new IncorrectVariableException();
+            throw new ValidationException();
         }
         String path = req.getPathInfo().substring(1);
         if (path.length() != 6) {
-            throw new IncorrectVariableException();
+            throw new ValidationException();
         } else {
             String baseCurrencyCode = path.substring(0, 3);
             String targetCurrencyCode = path.substring(3, 6);

@@ -1,12 +1,12 @@
 package servlet;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
-import exceptions.IncorrectVariableException;
+import dto.ExchangeResponseDto;
+import exceptions.ValidationException;
 import jakarta.servlet.annotation.WebServlet;
 import jakarta.servlet.http.HttpServlet;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
-import model.ExchangeModel;
 import service.ExchangeService;
 
 import java.io.IOException;
@@ -25,7 +25,7 @@ public class ExchangeServlet extends HttpServlet {
     @Override
     protected void doGet(HttpServletRequest req, HttpServletResponse resp) throws IOException {
         if (req.getParameter("from") == null || req.getParameter("to") == null || req.getParameter("amount") == null) {
-            throw new IncorrectVariableException();
+            throw new ValidationException();
         }
         String baseCurrency = req.getParameter("from");
         String targetCurrency = req.getParameter("to");
@@ -34,11 +34,11 @@ public class ExchangeServlet extends HttpServlet {
         try {
             amount = new BigDecimal(amountString);
         } catch (NumberFormatException e) {
-            throw new IncorrectVariableException();
+            throw new ValidationException();
         }
-        ExchangeModel exchangeModel = exchangeService.CreateExchangeModel(baseCurrency, targetCurrency, amount);
+        ExchangeResponseDto exchange = exchangeService.CreateExchangeModel(baseCurrency, targetCurrency, amount);
         resp.setStatus(HttpServletResponse.SC_OK);
         resp.setContentType("application/json");
-        resp.getWriter().write(objectMapper.writeValueAsString(exchangeModel));
+        resp.getWriter().write(objectMapper.writeValueAsString(exchange));
     }
 }

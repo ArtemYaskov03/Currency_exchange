@@ -1,9 +1,11 @@
 package dao;
 
+import config.DatabaseConfig;
+import dto.CurrencyResponseDto;
 import exceptions.CurrencyNotFoundException;
-import exceptions.MySqlException;
+import exceptions.DataBaseException;
 import model.Currency;
-import tools.DatabaseConfig;
+
 import java.sql.Connection;
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;
@@ -12,9 +14,9 @@ import java.util.ArrayList;
 import java.util.List;
 
 public class CurrenciesDao {
-    public List<Currency> getCurrencies() {
+    public List<CurrencyResponseDto> getCurrencies() {
         String sql = "SELECT Id,Code,FullName,Sign FROM Currencies";
-        List<Currency> allCurrencies = new ArrayList<>();
+        List<CurrencyResponseDto> allCurrencies = new ArrayList<>();
         try (Connection connection = DatabaseConfig.getConnection();
              PreparedStatement statement = connection.prepareStatement(sql);
              ResultSet resultSet = statement.executeQuery()) {
@@ -23,11 +25,11 @@ public class CurrenciesDao {
             }
             return allCurrencies;
         } catch (SQLException e) {
-            throw new MySqlException();
+            throw new DataBaseException("Failed to execute SQL query", e);
         }
     }
 
-    public Currency getCurrencyById(int currencyId) {
+    public CurrencyResponseDto getCurrencyById(int currencyId) {
         String sql = "SELECT * FROM Currencies WHERE Id = ?";
         try (Connection connection = DatabaseConfig.getConnection();
              PreparedStatement statement = connection.prepareStatement(sql)) {
@@ -40,11 +42,11 @@ public class CurrenciesDao {
             }
 
         } catch (SQLException e) {
-            throw new MySqlException();
+            throw new DataBaseException("Failed to execute SQL query", e);
         }
     }
 
-    public Currency getCurrencyByCode(String currencyCode) {
+    public CurrencyResponseDto getCurrencyByCode(String currencyCode) {
         String sql = "SELECT * FROM Currencies WHERE Code = ?";
 
         try (Connection connection = DatabaseConfig.getConnection();
@@ -59,7 +61,7 @@ public class CurrenciesDao {
             }
 
         } catch (SQLException e) {
-            throw new MySqlException();
+            throw new DataBaseException("Failed to execute SQL query", e);
         }
     }
 
@@ -72,18 +74,18 @@ public class CurrenciesDao {
             statement.setString(3, currency.getSign());
             statement.executeUpdate();
         } catch (SQLException e) {
-            throw new MySqlException();
+            throw new DataBaseException("Failed to execute SQL query", e);
         }
 
     }
 
 
-    private Currency currencyMapper(ResultSet resultSet) throws SQLException {
+    private CurrencyResponseDto currencyMapper(ResultSet resultSet) throws SQLException {
         int id = resultSet.getInt("Id");
         String code = resultSet.getString("Code");
         String fullName = resultSet.getString("FullName");
         String sign = resultSet.getString("Sign");
-        return new Currency(id, code, fullName, sign);
+        return new CurrencyResponseDto(id, code, fullName, sign);
     }
 
 
