@@ -69,9 +69,9 @@ public class CurrenciesDao {
         String sql = "INSERT INTO Currencies(Code,FullName,Sign) VALUES (?,?,?)";
         try (Connection connection = DatabaseConfig.getConnection();
              PreparedStatement statement = connection.prepareStatement(sql)) {
-            statement.setString(1, currency.getCode());
-            statement.setString(2, currency.getName());
-            statement.setString(3, currency.getSign());
+            statement.setString(1, currency.code());
+            statement.setString(2, currency.name());
+            statement.setString(3, currency.sign());
             statement.executeUpdate();
         } catch (SQLException e) {
             throw new DataBaseException("Failed to execute SQL query", e);

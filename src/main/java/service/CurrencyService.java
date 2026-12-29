@@ -30,7 +30,7 @@ public class CurrencyService {
 
     public void putCurrency(Currency currency) {
         try {
-            getCurrencyByCode(currency.getCode());
+            getCurrencyByCode(currency.code());
             throw new AlreadyExistException();
         } catch (CurrencyNotFoundException e) {
             currenciesDao.putCurrency(currency);

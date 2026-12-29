@@ -5,7 +5,6 @@ import dto.CurrencyResponseDto;
 import dto.ExchangeRateResponseDto;
 import exceptions.DataBaseException;
 import exceptions.ExchangeRateNotFoundException;
-import model.Currency;
 import model.ExchangeRate;
 
 import java.math.BigDecimal;
@@ -18,16 +17,29 @@ import java.util.List;
 
 
 public class ExchangeRatesDao {
-    public CurrenciesDao currenciesDao = new CurrenciesDao();
+
 
     public List<ExchangeRateResponseDto> getExchangeRates() {
-        String sql = "SELECT Id,BaseCurrencyId,TargetCurrencyId,Rate FROM ExchangeRates";
+        String sql = "SELECT" +
+                "    er.Id AS ExchangeRateId," +
+                "    bc.Id AS BaseCurrencyId," +
+                "    bc.Code AS BaseCurrencyCode," +
+                "    bc.FullName AS BaseCurrencyName," +
+                "    bc.Sign AS BaseCurrencySign," +
+                "    tc.Id AS TargetCurrencyId," +
+                "    tc.Code AS TargetCurrencyCode," +
+                "    tc.FullName AS TargetCurrencyName," +
+                "    tc.Sign AS TargetCurrencySign," +
+                "    er.Rate" +
+                "FROM ExchangeRates er" +
+                "JOIN Currencies bc ON er.BaseCurrencyId = bc.Id" +
+                "JOIN Currencies tc ON er.TargetCurrencyId = tc.Id";
         List<ExchangeRateResponseDto> exchangeRates = new ArrayList<>();
         try (Connection connection = DatabaseConfig.getConnection();
              PreparedStatement statement = connection.prepareStatement(sql);
              ResultSet resultSet = statement.executeQuery()) {
             while (resultSet.next()) {
-                exchangeRates.add(exchangeRateMapper(resultSet));
+                exchangeRates.add(exchangeRateResponseMapper(resultSet));
             }
             return exchangeRates;
         } catch (SQLException e) {
@@ -36,16 +48,28 @@ public class ExchangeRatesDao {
     }
 
     public ExchangeRateResponseDto getExchangeRate(String baseCurrencyCode, String targetCurrencyCode) {
-        String sql = "SELECT * FROM ExchangeRates WHERE BaseCurrencyId = ? AND TargetCurrencyId = ? ";
+        String sql = "SELECT" +
+                "    er.Id AS ExchangeRateId," +
+                "    bc.Id AS BaseCurrencyId," +
+                "    bc.Code AS BaseCurrencyCode," +
+                "    bc.FullName AS BaseCurrencyName," +
+                "    bc.Sign AS BaseCurrencySign," +
+                "    tc.Id AS TargetCurrencyId," +
+                "    tc.Code AS TargetCurrencyCode," +
+                "    tc.FullName AS TargetCurrencyName," +
+                "    tc.Sign AS TargetCurrencySign," +
+                "    er.Rate" +
+                "FROM ExchangeRates er" +
+                "JOIN Currencies bc ON er.BaseCurrencyId = bc.Id" +
+                "JOIN Currencies tc ON er.TargetCurrencyId = tc.Id " +
+                "WHERE bc.Code = ? AND tc.Code = ?";
         try (Connection connection = DatabaseConfig.getConnection();
              PreparedStatement statement = connection.prepareStatement(sql)) {
-            int baseCurrencyId = currenciesDao.getCurrencyByCode(baseCurrencyCode).id();
-            int targetCurrencyId = currenciesDao.getCurrencyByCode(targetCurrencyCode).id();
-            statement.setInt(1, baseCurrencyId);
-            statement.setInt(2, targetCurrencyId);
+            statement.setString(1, baseCurrencyCode);
+            statement.setString(2, targetCurrencyCode);
             try (ResultSet resultSet = statement.executeQuery()) {
                 if (resultSet.next()) {
-                    return exchangeRateMapper(resultSet);
+                    return exchangeRateResponseMapper(resultSet);
                 } else {
                     throw new ExchangeRateNotFoundException();
                 }
@@ -56,11 +80,12 @@ public class ExchangeRatesDao {
     }
 
     public void putExchangeRate(ExchangeRate exchangeRate) {
-        String sql = "INSERT INTO ExchangeRates(BaseCurrencyId,TargetCurrencyId,Rate)VALUES(?,?,?)";
+        String sql = "INSERT INTO ExchangeRates(BaseCurrencyId,TargetCurrencyId,Rate)VALUES((SELECT Id FROM Currencies WHERE Code = ?)," +
+                "(SELECT Id FROM Currencies WHERE Code = ?),?)";
         try (Connection connection = DatabaseConfig.getConnection();
              PreparedStatement statement = connection.prepareStatement(sql)) {
-            statement.setInt(1, currenciesDao.getCurrencyByCode(exchangeRate.getBaseCurrency().getCode()).id());
-            statement.setInt(2, currenciesDao.getCurrencyByCode(exchangeRate.getTargetCurrency().getCode()).id());
+            statement.setString(1,exchangeRate.getBaseCurrency().code());
+            statement.setString(2,exchangeRate.getTargetCurrency().code() );
             statement.setBigDecimal(3, exchangeRate.getRate());
             statement.executeUpdate();
         } catch (SQLException e) {
@@ -70,25 +95,31 @@ public class ExchangeRatesDao {
     }
 
     public void AlterExchangeRate(String baseCurrencyCode, String targetCurrencyCode, BigDecimal newRate) {
-        String sql = "UPDATE ExchangeRates SET Rate = ? WHERE BaseCurrencyId = ? AND TargetCurrencyId = ?";
+        String sql = "UPDATE ExchangeRates SET Rate = ? WHERE BaseCurrencyId = (SELECT Id FROM Currencies WHERE Code = ?) " +
+                "AND TargetCurrencyId = (SELECT Id FROM Currencies WHERE Code = ?)";
         try (Connection connection = DatabaseConfig.getConnection();
              PreparedStatement statement = connection.prepareStatement(sql)) {
             statement.setBigDecimal(1, newRate);
-            statement.setInt(2, currenciesDao.getCurrencyByCode(baseCurrencyCode).id());
-            statement.setInt(3, currenciesDao.getCurrencyByCode(targetCurrencyCode).id());
+            statement.setString(2, baseCurrencyCode);
+            statement.setString(3, targetCurrencyCode);
             statement.executeUpdate();
         } catch (SQLException e) {
             throw new DataBaseException("Failed to execute SQL query", e);
         }
     }
 
-    private ExchangeRateResponseDto exchangeRateMapper(ResultSet resultSet) throws SQLException {
-        int exchangeRateId = resultSet.getInt("Id");
-        int baseCurrencyId = resultSet.getInt("BaseCurrencyId");
-        int targetCurrencyId = resultSet.getInt("TargetCurrencyId");
-        CurrencyResponseDto baseCurrency = currenciesDao.getCurrencyById(baseCurrencyId);
-        CurrencyResponseDto targetCurrency = currenciesDao.getCurrencyById(targetCurrencyId);
-        BigDecimal rate = resultSet.getBigDecimal("Rate");
-        return new ExchangeRateResponseDto(exchangeRateId, baseCurrency, targetCurrency, rate);
+    private ExchangeRateResponseDto exchangeRateResponseMapper(ResultSet resultSet) throws SQLException {
+        CurrencyResponseDto baseCurrency = new CurrencyResponseDto(resultSet.getInt("BaseCurrencyId"),
+                resultSet.getString("BaseCurrencyCode"),
+                resultSet.getString("BaseCurrencyName"),
+                resultSet.getString("BaseCurrencySign"));
+        CurrencyResponseDto targetCurrency = new CurrencyResponseDto(resultSet.getInt("TargetCurrencyId"),
+                resultSet.getString("TargetCurrencyCode"),
+                resultSet.getString("TargetCurrencyName"),
+                resultSet.getString("TargetCurrencySign"));
+        return new ExchangeRateResponseDto(resultSet.getInt("ExchangeRateId"),
+                baseCurrency, targetCurrency,
+                resultSet.getBigDecimal("Rate"));
+
     }
 }

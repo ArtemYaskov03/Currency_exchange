@@ -1,5 +1,6 @@
 package service;
 
+import dao.CurrenciesDao;
 import dao.ExchangeRatesDao;
 import dto.CurrencyResponseDto;
 import dto.ExchangeRateResponseDto;
@@ -15,9 +16,11 @@ import java.util.Objects;
 
 public class ExchangeService {
     private final ExchangeRatesDao exchangeRatesDao;
+    private final CurrenciesDao currenciesDao;
 
-    public ExchangeService(ExchangeRatesDao exchangeRatesDao) {
+    public ExchangeService(ExchangeRatesDao exchangeRatesDao,CurrenciesDao currenciesDao) {
         this.exchangeRatesDao = exchangeRatesDao;
+        this.currenciesDao = currenciesDao;
     }
 
     public BigDecimal getRate(String baseCurrency, String targetCurrency) {
@@ -66,8 +69,8 @@ public class ExchangeService {
         if (!baseCurrencyCode.matches("[A-Z]{3}") || !targetCurrencyCode.matches("[A-Z]{3}") || baseCurrencyCode.equals(targetCurrencyCode)) {
             throw new ValidationException();
         }
-        CurrencyResponseDto baseCurrency = exchangeRatesDao.currenciesDao.getCurrencyByCode(baseCurrencyCode);
-        CurrencyResponseDto targetCurrency = exchangeRatesDao.currenciesDao.getCurrencyByCode(targetCurrencyCode);
+        CurrencyResponseDto baseCurrency = currenciesDao.getCurrencyByCode(baseCurrencyCode);
+        CurrencyResponseDto targetCurrency = currenciesDao.getCurrencyByCode(targetCurrencyCode);
         BigDecimal convertedAmount = getExchange(baseCurrencyCode, targetCurrencyCode, amount);
         BigDecimal rate = getRate(baseCurrencyCode, targetCurrencyCode);
         return new ExchangeResponseDto(baseCurrency, targetCurrency, rate, amount, convertedAmount);

@@ -4,26 +4,15 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="56e40967-3b3a-4cf8-af8e-20f840046ed5" name="Changes" comment="Refactored the large CurrencyExchangeRateService class into three separate classes: CurrencyService, ExchangeRateService, and ExchangeService.&#10;Formatted the code.&#10;Created the AppContextListener class.">
+    <list default="true" id="56e40967-3b3a-4cf8-af8e-20f840046ed5" name="Changes" comment="refactoring: create dto, change name exception">
+      <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/src/main/java/dao/CurrenciesDao.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/dao/CurrenciesDao.java" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/src/main/java/dao/ExchangeRatesDao.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/dao/ExchangeRatesDao.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/exceptions/IncorrectVariableException.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/exceptions/ValidationException.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/exceptions/MySqlException.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/exceptions/DataBaseException.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/listener/AppContextListener.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/listener/AppContextListener.java" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/src/main/java/model/Currency.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/model/Currency.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/model/ExchangeModel.java" beforeDir="false" />
       <change beforePath="$PROJECT_DIR$/src/main/java/model/ExchangeRate.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/model/ExchangeRate.java" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/src/main/java/service/CurrencyService.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/service/CurrencyService.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/service/ExchangeRateService.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/service/ExchangeRateService.java" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/src/main/java/service/ExchangeService.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/service/ExchangeService.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/servlet/CurrenciesServlet.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/servlet/CurrenciesServlet.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/servlet/CurrencyServlet.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/servlet/CurrencyServlet.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/servlet/ExchangeRateServlet.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/servlet/ExchangeRateServlet.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/servlet/ExchangeRatesServlet.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/servlet/ExchangeRatesServlet.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/servlet/ExchangeServlet.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/servlet/ExchangeServlet.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/tools/AppContextListener.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/listener/AppContextListener.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/tools/DatabaseConfig.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/config/DatabaseConfig.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/tools/ExceptionHandlingFilter.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/filter/ExceptionHandlingFilter.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/tools/FormParser.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/util/FormParser.java" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -135,6 +124,7 @@
         </TomcatInfo>
       </option>
       <option name="vmOptions" value="" />
+      <module name="Currency_exchange" />
       <method v="2">
         <option name="Make" enabled="true" />
       </method>
@@ -271,7 +261,23 @@
       <option name="project" value="LOCAL" />
       <updated>1798287106545</updated>
     </task>
-    <option name="localTasksCounter" value="15" />
+    <task id="LOCAL-00015" summary="refactoring: create dto, change name exception">
+      <option name="closed" value="true" />
+      <created>1798384548722</created>
+      <option name="number" value="00015" />
+      <option name="presentableId" value="LOCAL-00015" />
+      <option name="project" value="LOCAL" />
+      <updated>1798384548722</updated>
+    </task>
+    <task id="LOCAL-00016" summary="refactoring: create dto, change name exception">
+      <option name="closed" value="true" />
+      <created>1798384559771</created>
+      <option name="number" value="00016" />
+      <option name="presentableId" value="LOCAL-00016" />
+      <option name="project" value="LOCAL" />
+      <updated>1798384559771</updated>
+    </task>
+    <option name="localTasksCounter" value="17" />
     <servers />
   </component>
   <component name="Vcs.Log.Tabs.Properties">
@@ -288,6 +294,7 @@
   <component name="VcsManagerConfiguration">
     <MESSAGE value="refactoring" />
     <MESSAGE value="Refactored the large CurrencyExchangeRateService class into three separate classes: CurrencyService, ExchangeRateService, and ExchangeService.&#10;Formatted the code.&#10;Created the AppContextListener class." />
-    <option name="LAST_COMMIT_MESSAGE" value="Refactored the large CurrencyExchangeRateService class into three separate classes: CurrencyService, ExchangeRateService, and ExchangeService.&#10;Formatted the code.&#10;Created the AppContextListener class." />
+    <MESSAGE value="refactoring: create dto, change name exception" />
+    <option name="LAST_COMMIT_MESSAGE" value="refactoring: create dto, change name exception" />
   </component>
 </project>

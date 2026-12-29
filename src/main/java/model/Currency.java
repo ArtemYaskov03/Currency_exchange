@@ -1,31 +1,6 @@
 package model;
 
-public class Currency {
-    private final String code;
-    private final String name;
-    private final String sign;
-
-
-
-    public Currency(String code, String fullName, String sign) {
-        this.code = code;
-        this.name = fullName;
-        this.sign = sign;
-    }
-
-
-
-    public String getCode() {
-        return code;
-    }
-
-    public String getName() {
-        return name;
-    }
-
-    public String getSign() {
-        return sign;
-    }
+public record Currency(String code, String name, String sign) {
 
     @Override
     public String toString() {

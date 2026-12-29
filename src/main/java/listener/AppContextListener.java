@@ -18,7 +18,7 @@ public class AppContextListener implements ServletContextListener {
         ExchangeRatesDao exchangeRatesDao = new ExchangeRatesDao();
         CurrencyService currencyService = new CurrencyService(currenciesDao);
         ExchangeRateService exchangeRateService = new ExchangeRateService(currenciesDao, exchangeRatesDao);
-        ExchangeService exchangeService = new ExchangeService(exchangeRatesDao);
+        ExchangeService exchangeService = new ExchangeService(exchangeRatesDao,currenciesDao);
         ServletContext context = sce.getServletContext();
         context.setAttribute("currencyService", currencyService);
         context.setAttribute("exchangeRateService", exchangeRateService);
