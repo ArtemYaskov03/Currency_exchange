@@ -4,12 +4,19 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="56e40967-3b3a-4cf8-af8e-20f840046ed5" name="Changes" comment="Removed the CurrenciesDao dependency from ExchangeRatesDao and fixed the N+1 query issue in ExchangeRatesDao.">
+    <list default="true" id="56e40967-3b3a-4cf8-af8e-20f840046ed5" name="Changes" comment="refactoring:servlets&#10;create new class Validator">
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/service/CurrencyService.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/service/CurrencyService.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/dao/ExchangeRatesDao.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/dao/ExchangeRatesDao.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/dto/ExchangeRateResponseDto.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/dto/ExchangeRateResponseDto.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/dto/ExchangeResponseDto.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/dto/ExchangeResponseDto.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/filter/ExceptionHandlingFilter.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/filter/ExceptionHandlingFilter.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/listener/AppContextListener.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/listener/AppContextListener.java" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/src/main/java/service/ExchangeRateService.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/service/ExchangeRateService.java" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/src/main/java/service/ExchangeService.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/service/ExchangeService.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/servlet/CurrencyServlet.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/servlet/CurrencyServlet.java" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/src/main/java/servlet/ExchangeRateServlet.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/servlet/ExchangeRateServlet.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/servlet/ExchangeRatesServlet.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/servlet/ExchangeRatesServlet.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/util/Validator.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/util/Validator.java" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -282,7 +289,15 @@
       <option name="project" value="LOCAL" />
       <updated>1798505287508</updated>
     </task>
-    <option name="localTasksCounter" value="18" />
+    <task id="LOCAL-00018" summary="refactoring:servlets&#10;create new class Validator">
+      <option name="closed" value="true" />
+      <created>1798831927335</created>
+      <option name="number" value="00018" />
+      <option name="presentableId" value="LOCAL-00018" />
+      <option name="project" value="LOCAL" />
+      <updated>1798831927335</updated>
+    </task>
+    <option name="localTasksCounter" value="19" />
     <servers />
   </component>
   <component name="Vcs.Log.Tabs.Properties">
@@ -301,6 +316,7 @@
     <MESSAGE value="Refactored the large CurrencyExchangeRateService class into three separate classes: CurrencyService, ExchangeRateService, and ExchangeService.&#10;Formatted the code.&#10;Created the AppContextListener class." />
     <MESSAGE value="refactoring: create dto, change name exception" />
     <MESSAGE value="Removed the CurrenciesDao dependency from ExchangeRatesDao and fixed the N+1 query issue in ExchangeRatesDao." />
-    <option name="LAST_COMMIT_MESSAGE" value="Removed the CurrenciesDao dependency from ExchangeRatesDao and fixed the N+1 query issue in ExchangeRatesDao." />
+    <MESSAGE value="refactoring:servlets&#10;create new class Validator" />
+    <option name="LAST_COMMIT_MESSAGE" value="refactoring:servlets&#10;create new class Validator" />
   </component>
 </project>

@@ -31,9 +31,9 @@ public class ExchangeRatesDao {
                 "    tc.FullName AS TargetCurrencyName," +
                 "    tc.Sign AS TargetCurrencySign," +
                 "    er.Rate" +
-                "FROM ExchangeRates er" +
-                "JOIN Currencies bc ON er.BaseCurrencyId = bc.Id" +
-                "JOIN Currencies tc ON er.TargetCurrencyId = tc.Id";
+                " FROM ExchangeRates er" +
+                " JOIN Currencies bc ON er.BaseCurrencyId = bc.Id" +
+                " JOIN Currencies tc ON er.TargetCurrencyId = tc.Id";
         List<ExchangeRateResponseDto> exchangeRates = new ArrayList<>();
         try (Connection connection = DatabaseConfig.getConnection();
              PreparedStatement statement = connection.prepareStatement(sql);
@@ -59,10 +59,10 @@ public class ExchangeRatesDao {
                 "    tc.FullName AS TargetCurrencyName," +
                 "    tc.Sign AS TargetCurrencySign," +
                 "    er.Rate" +
-                "FROM ExchangeRates er" +
-                "JOIN Currencies bc ON er.BaseCurrencyId = bc.Id" +
-                "JOIN Currencies tc ON er.TargetCurrencyId = tc.Id " +
-                "WHERE bc.Code = ? AND tc.Code = ?";
+                " FROM ExchangeRates er" +
+                " JOIN Currencies bc ON er.BaseCurrencyId = bc.Id" +
+                " JOIN Currencies tc ON er.TargetCurrencyId = tc.Id " +
+                " WHERE bc.Code = ? AND tc.Code = ?";
         try (Connection connection = DatabaseConfig.getConnection();
              PreparedStatement statement = connection.prepareStatement(sql)) {
             statement.setString(1, baseCurrencyCode);
@@ -81,11 +81,11 @@ public class ExchangeRatesDao {
 
     public void putExchangeRate(ExchangeRate exchangeRate) {
         String sql = "INSERT INTO ExchangeRates(BaseCurrencyId,TargetCurrencyId,Rate)VALUES((SELECT Id FROM Currencies WHERE Code = ?)," +
-                "(SELECT Id FROM Currencies WHERE Code = ?),?)";
+                " (SELECT Id FROM Currencies WHERE Code = ?),?)";
         try (Connection connection = DatabaseConfig.getConnection();
              PreparedStatement statement = connection.prepareStatement(sql)) {
-            statement.setString(1,exchangeRate.getBaseCurrency().code());
-            statement.setString(2,exchangeRate.getTargetCurrency().code() );
+            statement.setString(1, exchangeRate.getBaseCurrency().code());
+            statement.setString(2, exchangeRate.getTargetCurrency().code());
             statement.setBigDecimal(3, exchangeRate.getRate());
             statement.executeUpdate();
         } catch (SQLException e) {
@@ -96,7 +96,7 @@ public class ExchangeRatesDao {
 
     public void AlterExchangeRate(String baseCurrencyCode, String targetCurrencyCode, BigDecimal newRate) {
         String sql = "UPDATE ExchangeRates SET Rate = ? WHERE BaseCurrencyId = (SELECT Id FROM Currencies WHERE Code = ?) " +
-                "AND TargetCurrencyId = (SELECT Id FROM Currencies WHERE Code = ?)";
+                " AND TargetCurrencyId = (SELECT Id FROM Currencies WHERE Code = ?)";
         try (Connection connection = DatabaseConfig.getConnection();
              PreparedStatement statement = connection.prepareStatement(sql)) {
             statement.setBigDecimal(1, newRate);

@@ -27,32 +27,32 @@ public class ExchangeRateService {
     }
 
     public ExchangeRateResponseDto getExchangeRate(String baseCurrencyCode, String targetCurrencyCode) {
-        Validator.validateCurrencyPair(baseCurrencyCode,targetCurrencyCode);
+        Validator.validateCurrencyPair(baseCurrencyCode, targetCurrencyCode);
         return exchangeRatesDao.getExchangeRate(baseCurrencyCode, targetCurrencyCode);
     }
 
     public void putExchangeRate(String baseCurrencyCode, String targetCurrencyCode, BigDecimal rate) {
-       Validator.validateCurrencyPair(baseCurrencyCode,targetCurrencyCode);
-       Validator.validateRate(rate);
+        Validator.validateCurrencyPair(baseCurrencyCode, targetCurrencyCode);
+        Validator.validateRate(rate);
         try {
             getExchangeRate(baseCurrencyCode, targetCurrencyCode);
             throw new AlreadyExistException();
         } catch (ExchangeRateNotFoundException e) {
             CurrencyResponseDto baseCurrencyDto = currenciesDao.getCurrencyByCode(baseCurrencyCode);
-            Currency baseCurrency = new Currency(baseCurrencyDto.code(),baseCurrencyDto.name(),baseCurrencyDto.sign());
-            CurrencyResponseDto targetCurrencyDto =  currenciesDao.getCurrencyByCode(targetCurrencyCode);
-            Currency targetCurrency = new Currency(targetCurrencyDto.code(),targetCurrencyDto.name(),targetCurrencyDto.sign());
-            ExchangeRate exchangeRate = new ExchangeRate(baseCurrency,targetCurrency, rate);
+            Currency baseCurrency = new Currency(baseCurrencyDto.code(), baseCurrencyDto.name(), baseCurrencyDto.sign());
+            CurrencyResponseDto targetCurrencyDto = currenciesDao.getCurrencyByCode(targetCurrencyCode);
+            Currency targetCurrency = new Currency(targetCurrencyDto.code(), targetCurrencyDto.name(), targetCurrencyDto.sign());
+            ExchangeRate exchangeRate = new ExchangeRate(baseCurrency, targetCurrency, rate);
             exchangeRatesDao.putExchangeRate(exchangeRate);
         }
 
     }
 
     public void alterExchangeRate(String baseCurrencyCode, String targetCurrencyCode, BigDecimal newRate) {
-        Validator.validateCurrencyPair(baseCurrencyCode,targetCurrencyCode);
+        Validator.validateCurrencyPair(baseCurrencyCode, targetCurrencyCode);
         Validator.validateRate(newRate);
-            getExchangeRate(baseCurrencyCode, targetCurrencyCode);
-            exchangeRatesDao.AlterExchangeRate(baseCurrencyCode, targetCurrencyCode, newRate);
+        getExchangeRate(baseCurrencyCode, targetCurrencyCode);
+        exchangeRatesDao.AlterExchangeRate(baseCurrencyCode, targetCurrencyCode, newRate);
 
 
     }
