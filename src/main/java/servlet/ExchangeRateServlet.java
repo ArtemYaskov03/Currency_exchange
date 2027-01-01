@@ -8,12 +8,13 @@ import jakarta.servlet.annotation.WebServlet;
 import jakarta.servlet.http.HttpServlet;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
-import model.ExchangeRate;
 import org.jetbrains.annotations.NotNull;
 import service.ExchangeRateService;
 
 import java.io.IOException;
 import java.math.BigDecimal;
+import java.util.ArrayList;
+import java.util.List;
 import java.util.Objects;
 import java.util.stream.Collectors;
 
@@ -45,40 +46,39 @@ public class ExchangeRateServlet extends HttpServlet {
 
     @Override
     protected void doGet(HttpServletRequest req, HttpServletResponse resp) throws ServletException, IOException {
-        if (req.getPathInfo() == null || req.getPathInfo().length() <= 1) {
-            throw new ValidationException();
-        }
-        String path = req.getPathInfo().substring(1);
-
-        if (path.length() != 6) {
-            throw new ValidationException();
-        } else {
-            String baseCurrencyCode = path.substring(0, 3);
-            String targetCurrencyCode = path.substring(3, 6);
-            ExchangeRateResponseDto exchangeRate = exchangeRateService.getExchangeRate(baseCurrencyCode, targetCurrencyCode);
+       List<String> currencyCodes = new ArrayList<>(getCurrencyCodes(req));
+            ExchangeRateResponseDto exchangeRate = exchangeRateService.getExchangeRate(currencyCodes.get(0), currencyCodes.get(1));
             resp.setStatus(HttpServletResponse.SC_OK);
             resp.setContentType("application/json");
             resp.getWriter().write(objectMapper.writeValueAsString(exchangeRate));
-        }
+
     }
 
     @Override
     protected void doPatch(HttpServletRequest req, HttpServletResponse resp) throws ServletException, IOException {
-        if (req.getPathInfo() == null || req.getPathInfo().length() <= 1) {
-            throw new ValidationException();
-        }
-        String path = req.getPathInfo().substring(1);
-        if (path.length() != 6) {
-            throw new ValidationException();
-        } else {
-            String baseCurrencyCode = path.substring(0, 3);
-            String targetCurrencyCode = path.substring(3, 6);
+        List<String> currencyCodes = new ArrayList<>(getCurrencyCodes(req));
             String body = req.getReader().lines().collect(Collectors.joining());
             BigDecimal rate = getBigDecimal(body);
-            exchangeRateService.AlterExchangeRate(baseCurrencyCode, targetCurrencyCode, rate);
+            exchangeRateService.alterExchangeRate(currencyCodes.get(0), currencyCodes.get(1), rate);
             resp.setStatus(HttpServletResponse.SC_OK);
             resp.setContentType("application/json");
-            resp.getWriter().write(objectMapper.writeValueAsString(exchangeRateService.getExchangeRate(baseCurrencyCode, targetCurrencyCode)));
+            resp.getWriter().write(objectMapper.writeValueAsString(exchangeRateService.getExchangeRate(currencyCodes.get(0), currencyCodes.get(1))));
+
+    }
+
+        private List<String> getCurrencyCodes (HttpServletRequest req){
+            List<String> currencyCodes = new ArrayList<>();
+            if (req.getPathInfo() == null || req.getPathInfo().length() <= 1) {
+                throw new ValidationException();
+            }
+            String path = req.getPathInfo().substring(1);
+            if (path.length() != 6) {
+                throw new ValidationException();
+            }
+            String baseCurrencyCode = path.substring(0, 3);
+            String targetCurrencyCode = path.substring(3, 6);
+            currencyCodes.add(baseCurrencyCode);
+            currencyCodes.add(targetCurrencyCode);
+            return currencyCodes;
         }
     }
-}

@@ -7,6 +7,7 @@ import dto.ExchangeRateResponseDto;
 import dto.ExchangeResponseDto;
 import exceptions.ExchangeRateNotFoundException;
 import exceptions.ValidationException;
+import util.Validator;
 
 import java.math.BigDecimal;
 import java.math.RoundingMode;
@@ -58,17 +59,14 @@ public class ExchangeService {
     }
 
     public BigDecimal getExchange(String baseCurrency, String targetCurrency, BigDecimal amount) {
-        if (!baseCurrency.matches("[A-Z]{3}") || !targetCurrency.matches("[A-Z]{3}") || baseCurrency.equals(targetCurrency) || amount.compareTo(BigDecimal.ZERO) < 0) {
-            throw new ValidationException();
-        }
+        Validator.validateCurrencyPair(baseCurrency,targetCurrency);
+        Validator.validateAmount(amount);
         BigDecimal rate = getRate(baseCurrency, targetCurrency);
         return rate.multiply(amount).setScale(2, RoundingMode.HALF_UP);
     }
 
     public ExchangeResponseDto CreateExchangeModel(String baseCurrencyCode, String targetCurrencyCode, BigDecimal amount) {
-        if (!baseCurrencyCode.matches("[A-Z]{3}") || !targetCurrencyCode.matches("[A-Z]{3}") || baseCurrencyCode.equals(targetCurrencyCode)) {
-            throw new ValidationException();
-        }
+      Validator.validateCurrencyPair(baseCurrencyCode,targetCurrencyCode);
         CurrencyResponseDto baseCurrency = currenciesDao.getCurrencyByCode(baseCurrencyCode);
         CurrencyResponseDto targetCurrency = currenciesDao.getCurrencyByCode(targetCurrencyCode);
         BigDecimal convertedAmount = getExchange(baseCurrencyCode, targetCurrencyCode, amount);

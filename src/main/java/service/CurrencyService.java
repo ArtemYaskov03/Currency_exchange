@@ -4,8 +4,8 @@ import dao.CurrenciesDao;
 import dto.CurrencyResponseDto;
 import exceptions.AlreadyExistException;
 import exceptions.CurrencyNotFoundException;
-import exceptions.ValidationException;
 import model.Currency;
+import util.Validator;
 
 import java.util.List;
 
@@ -21,9 +21,7 @@ public class CurrencyService {
     }
 
     public CurrencyResponseDto getCurrencyByCode(String currencyCode) {
-        if (!currencyCode.matches("[A-Z]{3}")) {
-            throw new ValidationException();
-        }
+        Validator.validateCurrencyCode(currencyCode);
         return currenciesDao.getCurrencyByCode(currencyCode);
 
     }
